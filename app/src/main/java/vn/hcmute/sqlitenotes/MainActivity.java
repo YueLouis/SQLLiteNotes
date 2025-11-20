@@ -9,6 +9,7 @@ import android.view.MenuItem;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -23,25 +24,31 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<NotesModel> arrayList;
     NotesAdapter adapter;
 
+    TextView txtCount;
+    Button btnAddNote;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        databaseHandler = new DatabaseHandler(this);
-
+        // Ánh xạ view
+        txtCount = findViewById(R.id.txtCount);
+        btnAddNote = findViewById(R.id.btnAddNote);
         lvListView = findViewById(R.id.lvListView);
+
+        // Khởi tạo DB + adapter
+        databaseHandler = new DatabaseHandler(this);
         arrayList = new ArrayList<>();
         adapter = new NotesAdapter(this, R.layout.item_note, arrayList);
         lvListView.setAdapter(adapter);
 
-        // NÚT THÊM NOTES
-        Button btnAddNote = findViewById(R.id.btnAddNote);
+        // Nút thêm notes
         btnAddNote.setOnClickListener(v -> showDialogAdd());
 
+        // Load dữ liệu lần đầu
         loadData();
     }
-
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
@@ -85,45 +92,61 @@ public class MainActivity extends AppCompatActivity {
         dialog.show();
     }
 
-
     public void showDialogUpdate(int idNote, String oldName) {
-        final EditText edtName = new EditText(this);
-        edtName.setText(oldName);
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_update_note);
 
-        new AlertDialog.Builder(this)
-                .setTitle("Cập nhật công việc")
-                .setView(edtName)
-                .setPositiveButton("Lưu", (dialog, which) -> {
-                    String name = edtName.getText().toString().trim();
-                    if (name.isEmpty()) {
-                        Toast.makeText(MainActivity.this,
-                                "Tên không được rỗng",
-                                Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    String sql = "UPDATE " + DatabaseHandler.TABLE_NOTES +
-                            " SET " + DatabaseHandler.COL_NAME + " = '" + name + "'" +
-                            " WHERE " + DatabaseHandler.COL_ID + " = " + idNote;
-                    databaseHandler.queryData(sql);
-                    loadData();
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
+        EditText edtName = dialog.findViewById(R.id.edtNameUpdate);
+        Button btnLuu = dialog.findViewById(R.id.btnLuu);
+        Button btnHuy = dialog.findViewById(R.id.btnHuy);
+
+        edtName.setText(oldName);
+        edtName.setSelection(edtName.getText().length());
+
+        btnHuy.setOnClickListener(v -> dialog.dismiss());
+
+        btnLuu.setOnClickListener(v -> {
+            String name = edtName.getText().toString().trim();
+            if (name.isEmpty()) {
+                Toast.makeText(MainActivity.this,
+                        "Tên không được rỗng",
+                        Toast.LENGTH_SHORT).show();
+                return;
+            }
+            String sql = "UPDATE " + DatabaseHandler.TABLE_NOTES +
+                    " SET " + DatabaseHandler.COL_NAME + " = '" + name + "'" +
+                    " WHERE " + DatabaseHandler.COL_ID + " = " + idNote;
+            databaseHandler.queryData(sql);
+            loadData();
+            dialog.dismiss();
+        });
+
+        dialog.show();
     }
 
     public void showDialogDelete(int idNote, String nameNote) {
-        new AlertDialog.Builder(this)
-                .setTitle("Xóa công việc")
-                .setMessage("Bạn có chắc muốn xóa \"" + nameNote + "\"?")
-                .setPositiveButton("Xóa", (dialog, which) -> {
-                    String sql = "DELETE FROM " + DatabaseHandler.TABLE_NOTES +
-                            " WHERE " + DatabaseHandler.COL_ID + " = " + idNote;
-                    databaseHandler.queryData(sql);
-                    loadData();
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
+        Dialog dialog = new Dialog(this);
+        dialog.setContentView(R.layout.dialog_delete_note);
+
+        TextView txtMessage = dialog.findViewById(R.id.txtMessageDelete);
+        Button btnDelete = dialog.findViewById(R.id.btnDelete);
+        Button btnCancel = dialog.findViewById(R.id.btnCancelDelete);
+
+        txtMessage.setText("Bạn có chắc muốn xóa \"" + nameNote + "\"?");
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        btnDelete.setOnClickListener(v -> {
+            String sql = "DELETE FROM " + DatabaseHandler.TABLE_NOTES +
+                    " WHERE " + DatabaseHandler.COL_ID + " = " + idNote;
+            databaseHandler.queryData(sql);
+            loadData();
+            dialog.dismiss();
+        });
+
+        dialog.show();
     }
+
 
     private void loadData() {
         arrayList.clear();
@@ -135,5 +158,10 @@ public class MainActivity extends AppCompatActivity {
         }
         cursor.close();
         adapter.notifyDataSetChanged();
+
+        // Cập nhật số lượng công việc
+        if (txtCount != null) {
+            txtCount.setText("Số công việc: " + arrayList.size());
+        }
     }
 }

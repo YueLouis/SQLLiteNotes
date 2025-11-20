@@ -3,39 +3,84 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
-    android:background="#FFFFFF">
+    android:background="#FFF6FB"
+    android:padding="16dp">
 
-    <TextView
-        android:id="@+id/txtTitle"
+    <!-- HEADER -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="DANH SÁCH CÔNG VIỆC"
-        android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="#555555"
-        android:gravity="center"
-        android:paddingBottom="16dp" />
+        android:orientation="vertical"
+        android:paddingBottom="12dp">
 
-    <!-- NÚT THÊM NOTES RÕ RÀNG -->
-    <Button
-        android:id="@+id/btnAddNote"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="THÊM NOTES"
-        android:textAllCaps="true"
-        android:background="#673AB7"
-        android:textColor="#FFFFFF"
-        android:paddingLeft="16dp"
-        android:paddingRight="16dp"
-        android:layout_gravity="end"
-        android:layout_marginBottom="8dp" />
+        <TextView
+            android:id="@+id/txtTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="DANH SÁCH CÔNG VIỆC"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#4A4A4A"
+            android:gravity="center" />
 
-    <ListView
-        android:id="@+id/lvListView"
+        <TextView
+            android:id="@+id/txtSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ghi chú những việc cần làm trong ngày"
+            android:textSize="14sp"
+            android:textColor="#888888"
+            android:gravity="center"
+            android:paddingTop="4dp" />
+    </LinearLayout>
+
+    <!-- KHUNG CARD CHỨA NÚT + LIST -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:dividerHeight="1dp" />
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:background="@drawable/bg_card"
+        android:elevation="4dp">
+
+        <!-- HÀNG TIÊU ĐỀ + NÚT THÊM -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/txtCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Số công việc: 0"
+                android:textSize="14sp"
+                android:textColor="#666666" />
+
+            <Button
+                android:id="@+id/btnAddNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="THÊM NOTES"
+                android:textAllCaps="true"
+                android:background="#673AB7"
+                android:textColor="#FFFFFF"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp" />
+        </LinearLayout>
+
+        <!-- LIST CÔNG VIỆC -->
+        <ListView
+            android:id="@+id/lvListView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:dividerHeight="1dp" />
+
+    </LinearLayout>
 
 </LinearLayout>

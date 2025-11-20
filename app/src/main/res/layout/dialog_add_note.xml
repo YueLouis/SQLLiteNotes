@@ -21,7 +21,13 @@
         android:id="@+id/edtNameNote"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="Nhập tên Notes" />
+        android:hint="Nhập tên Notes"
+        android:maxLines="2"
+        android:inputType="textCapSentences|textMultiLine"
+        android:imeOptions="actionDone"
+        android:textColor="#333333"
+        android:textSize="18sp" />
+
 
     <LinearLayout
         android:layout_width="match_parent"
