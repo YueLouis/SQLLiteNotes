@@ -25,25 +25,6 @@ SQLite Notes là ứng dụng giúp người dùng:
 
 ---
 
-## 📂 Cấu trúc thư mục dự án
-
-SQLiteNotes/
-│── app/
-│── docs/
-│ └── screenshots/
-│ ├── anh_01.png
-│ ├── anh_02.png
-│ ├── anh_03.png
-│ └── anh_04.png
-│── build.gradle.kts
-│── settings.gradle.kts
-│── README.md ← (file bạn đang đọc)
-
-yaml
-Copy code
-
----
-
 ## 📸 Giao diện ứng dụng
 
 ### Màn hình danh sách công việc
