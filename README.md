@@ -94,6 +94,7 @@ Copy code
 1. Clone repo về máy:
 ```bash
 git clone https://github.com/YueLouis/SQLiteNotes.git
-Mở bằng Android Studio
+```
+2. Mở bằng Android Studio
 
-Run app trên máy ảo hoặc thiết bị thật
+3. Run app trên máy ảo hoặc thiết bị thật
